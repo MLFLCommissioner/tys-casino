@@ -816,12 +816,19 @@ dialog.scroll{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100d
 #place-sports .day{--k:64px}
 #place-sports .gm .k{font-size:18px}
 }
-#place-sports #sbAhead{display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 8px);min-height:56px;margin:0 4px 12px;padding:8px 12px 9px 16px;border:0;border-radius:9px;background:#5a121d url(sports/leather.webp) 0 0/230px;box-shadow:inset 0 0 0 1.5px #c18f42,0 0 0 1px #150306,0 8px 18px rgba(0,0,0,.5);color:#ffe2a0;text-align:left}
+#place-sports #sbAhead{display:grid;grid-template-columns:minmax(0,1fr);width:calc(100% - 12px);margin:4px 6px 16px;border-radius:11px;overflow:hidden;background:var(--glass);box-shadow:0 0 0 1px #2c1604,0 0 0 3px #f3c76c,0 0 0 4px #7d5318,0 0 26px 5px rgba(255,186,78,.34),0 12px 24px rgba(0,0,0,.6)}
 #place-sports #sbAhead[hidden]{display:none!important}
-#place-sports #sbAhead b{display:block;font:700 21px/1.1 var(--led);color:#fff}
-#place-sports #sbAhead small{display:block;font:500 16.5px/1.2 var(--led);color:#f3d9b0}
-#place-sports #sbAhead svg{flex:none;width:24px;height:24px}
-#place-sports #sbAhead:active{filter:brightness(.88)}
+#place-sports #sbAhead .fgold{display:flex;align-items:center;gap:12px;min-width:0;min-height:66px;padding:8px 12px 9px 11px;border:0;background:linear-gradient(#fff0c4,#f2c566 46%,#dba03f 54%,#e9b757);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(110,62,8,.35);color:#2a1404;text-align:left}
+#place-sports #sbAhead .fgold i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#5a2b0c,#2a1204 72%);box-shadow:inset 0 2px 3px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.6);color:#ffd071}
+#place-sports #sbAhead .fgold i svg{width:27px;height:27px}
+#place-sports #sbAhead .fgold span{flex:1;min-width:0}
+#place-sports #sbAhead .fgold b{display:block;font:700 23px/1.1 var(--led);color:#241002;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+#place-sports #sbAhead .fgold small{display:block;font:600 17px/1.2 var(--led);color:#4a2a08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#place-sports #sbAhead .go{flex:none;width:26px;height:26px}
+#place-sports #sbAhead .fgold:active{filter:brightness(.9)}
+#place-sports #sbTabs .cup{width:20px;height:20px;margin:0 -1px 0 -3px;color:var(--amber)}
+#place-sports #sbTabs [aria-selected=true] .cup{color:inherit}
+#place-sports .fg h4 small{margin-left:9px;font:500 16px/1.15 var(--led);color:var(--dim)}
 #place-sports #sbLong{display:grid;gap:12px;min-width:0}
 #place-sports #sbLong[hidden]{display:none}
 #place-sports .pills{display:flex;gap:7px;margin:0 -10px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
@@ -853,8 +860,15 @@ dialog.scroll{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100d
 #place-sports .k.fu.wait{background:linear-gradient(90deg,#12171a,#1a2024,#12171a);box-shadow:inset 0 0 0 1px #20262a}
 #place-sports .fg .all{display:block;width:100%;min-height:44px;margin-top:8px;border:0;border-radius:7px;background:rgba(255,196,77,.09);box-shadow:inset 0 0 0 1px rgba(255,196,77,.30);font:600 18px/1 var(--led);color:#ffd98a}
 #place-sports .from{padding:10px 12px 2px;text-align:center;font:500 15px/1.35 var(--led);color:#cbb68e;text-shadow:0 1px 2px #000}
-@media(min-width:900px) and (min-aspect-ratio:1/1){#place-sports #sbAhead{width:calc(100% - 6px);margin:0 3px 16px;min-height:52px}
-#place-sports #sbAhead span{display:flex;align-items:baseline;gap:14px}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#place-sports #sbAhead{grid-template-columns:auto auto minmax(0,1fr);align-items:stretch;width:calc(100% - 14px);margin:6px 7px 22px}
+#place-sports #sbAhead .fgold{min-height:76px;padding:10px 16px 11px 16px;gap:15px}
+#place-sports #sbAhead .fgold i{width:50px;height:50px}
+#place-sports #sbAhead .fgold i svg{width:31px;height:31px}
+#place-sports #sbAhead .fgold b{font-size:26px}
+#place-sports #sbAhead .fgold small{font-size:18px}
+#place-sports #sbAhead h4{align-self:center;max-width:110px;margin:0 2px 0 20px;font:600 19px/1.12 var(--led);color:var(--lit);text-wrap:balance}
+#place-sports #sbAhead .fl{align-content:center;padding:10px 14px 10px 12px}
+#place-sports #sbAhead .fgold:hover{filter:brightness(1.05)}
 #place-sports .pills{margin:0;padding:0 3px}
 #place-sports .season{gap:20px}
 #place-sports .day.sec>h3{padding:13px 16px 11px;font-size:26px}
@@ -1247,7 +1261,7 @@ dialog.scroll{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100d
   <div id="sbRoll">
     <section id="sbWall" aria-label="The screens"></section>
     <nav id="sbTabs" aria-label="Leagues"><div role="tablist"></div></nav>
-    <button id="sbAhead" hidden></button>
+    <div id="sbAhead" hidden></div>
     <div id="sbPills" class="pills" role="tablist" aria-label="Leagues in this tab" hidden></div>
     <section id="sbBoard" aria-label="The board"></section>
     <section id="sbLong" aria-label="Futures" hidden></section>
@@ -1539,7 +1553,7 @@ function openDoors(kept) { for (const i of document.querySelectorAll('.game img,
    open while an update comes in offers to reload, never in the middle
    of a game.
    ------------------------------------------------------------------ */
-const RELEASE = '8dee4f91ccaa', RKEY = 'the-otis-files';
+const RELEASE = 'a064f8602669', RKEY = 'the-otis-files';
 const release = async () => { const r = await fetch('release.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
 /* before the doors open. It never keeps anybody waiting for long */
 house.fresh = (async () => {
@@ -4032,9 +4046,12 @@ const LONGLGS = Object.keys(LONG), CONFSHORT = { 'Atlantic Coast': 'ACC', Southe
 function boilLong(d, lg, y) {
   const out = []; for (const i of d?.items || []) {
     const name = String(i.displayName || i.name || ''), M = LONG[lg].find(m => m[0].test(name)), F = (i.futures || []).find(f => String(f.provider?.id) === '100') || i.futures?.[0]; if (!M || !F?.books?.length) continue; const m = M[0].exec(name), raw = m[1] ? CONFSHORT[m[1]] || (/^(al|nl|afc|nfc)\b/i.test(m[1]) ? m[1] : m[1][0].toUpperCase() + m[1].slice(1)) : '', fill = s => s.replace('$1', raw), at = M[5], title = fill(M[2]), key = M[1] + (raw ? ':' + (M[1] === 'div' && lg === 'mlb' ? title.replace(' winner', '') : raw) : ''); if (out.some(o => o.key === key)) continue;
-    const seen = new Set(), rows = []; for (const b of F.books) { const t = !!b.team, w = idIn(b.team || b.athlete), p = priceIn(b.value); if (!w || p === null || seen.has(w)) continue; seen.add(w); rows.push([t ? 't' : 'a', w, p, 0]); } if (!rows.length) continue; const sum = rows.reduce((s, r) => s + 1 / timesOf(r[2]), 0); for (const r of rows) r[3] = 1 / timesOf(r[2]) * (M[6] > 1 ? .94 : 1 / Math.max(1.04, sum)); rows.sort((a, b) => timesOf(a[2]) - timesOf(b[2]));
+    const seen = new Set(), rows = []; for (const b of F.books) { const t = !!b.team, w = idIn(b.team || b.athlete), p = priceIn(b.value); if (!w || p === null || seen.has(w)) continue; seen.add(w); rows.push([t ? 't' : 'a', w, p, 0]); } if (!rows.length) continue; const sum = rows.reduce((s, r) => s + 1 / timesOf(r[2]), 0); for (const r of rows) r[3] = 1 / timesOf(r[2]) * (M[6] > 8 ? .94 : Math.min(M[6] > 1 ? .94 : 1 / 1.04, M[6] / sum)); rows.sort((a, b) => timesOf(a[2]) - timesOf(b[2]));
     out.push({ key, t: title, w: fill(M[3]), how: M[4], by: Date.UTC(y + at[0], at[1] - 1, at[2], 12), one: M[6] === 1, rows, no: LONG[lg].indexOf(M) });
-  } return out.sort((a, b) => a.no - b.no || a.key.localeCompare(b.key));
+  }
+  /* college hoops: the book says who gets to the last four and who wins it all, but not who gets to the last game. That is halfway between the two */
+  const C = lg === 'cbb' && out.find(o => o.key === 'champ'), F4 = C && out.find(o => o.key === 'f4'); if (F4 && !out.some(o => o.key === 'final')) { const q = new Map(C.rows.map(r => [r[1], r])), rows = []; for (const r of F4.rows) { const c = q.get(r[1]); if (!c) continue; const p = Math.sqrt(c[3] * r[3]), t = Math.min(timesOf(c[2]) * .86, Math.max(timesOf(r[2]) * 1.16, .84 / p)); if (t < 401) rows.push([r[0], r[1], roundPrice(americanOf(t)), p]); } rows.sort((a, b) => timesOf(a[2]) - timesOf(b[2])); if (rows.length) out.push({ key: 'final', t: 'To reach the title game', w: 'to reach the title game', how: 'ev', by: Date.UTC(y, 3, 10, 12), one: false, rows, no: .5, house: 1 }); }
+  return out.sort((a, b) => a.no - b.no || a.key.localeCompare(b.key));
 }
 /* who that is: a team or a man */
 const boilWho = (d, kind) => !d ? null : kind === 't' ? { nm: String(d.shortDisplayName || d.name || d.displayName || ''), ab: String(d.abbreviation || '').slice(0, 5), col: String(d.color || ''), alt: String(d.alternateColor || ''), lo: logoIn({ logo: d.logos?.[0]?.href, logoDark: d.logos?.find(l => /500-dark/.test(l.href || ''))?.href }) } : { nm: String(d.displayName || d.fullName || ''), pos: String(d.position?.abbreviation || ''), tm: idIn(d.team) };
@@ -4047,7 +4064,7 @@ function boilSeason(lg, D, keys, now = Date.now()) {
   const all = [...G.values()].flat(), full = L => L.length > 0 && L.every(r => r.n >= (WHOLE[lg] || 1e9)), best = (L, f) => { const top = Math.max(...L.map(f)); return L.filter(r => f(r) === top).map(r => r.id); };
   for (const e of D.ev || []) {
     const a = e.c[0], b = e.c[1], real = c => c && +c.id > 0 && !/^tb[da]$/i.test(c.ab), w = e.done && (a?.won ? a : b?.won ? b : null), l = w && (w === a ? b : a), S = /wins series/i.test(e.sum), end = w && (KNOCK[lg] ? KNOCK[lg].test(e.note) : S), T = TITLE[lg].test(e.note); if (!real(a) || !real(b)) continue;
-    if (end && e.post) { OUT.add(l.id); OUT.delete(w.id); } if (T && (lg === 'cfb')) R.win.final = [a.id, b.id]; if (T && end) R.win.champ = [w.id]; const c = CONF.exec(e.note); if (c && end) for (const k of keys) if (/^conf:/.test(k) && k[5].toLowerCase() === (c[1] || c[2] || c[3])[0].toLowerCase()) R.win[k] = [w.id]; if (/final four/i.test(e.note) && KNOCK[lg]?.test(e.note)) (R.f4 ??= new Set()).add(a.id).add(b.id);
+    if (end && e.post) { OUT.add(l.id); OUT.delete(w.id); } if (T && (lg === 'cfb' || lg === 'cbb')) R.win.final = [a.id, b.id]; if (T && end) R.win.champ = [w.id]; const c = CONF.exec(e.note); if (c && end) for (const k of keys) if (/^conf:/.test(k) && k[5].toLowerCase() === (c[1] || c[2] || c[3])[0].toLowerCase()) R.win[k] = [w.id]; if (/final four/i.test(e.note) && KNOCK[lg]?.test(e.note)) (R.f4 ??= new Set()).add(a.id).add(b.id);
   }
   if (R.f4?.size === 4) R.win.f4 = [...R.f4]; delete R.f4;
   for (const k of keys) {
@@ -4275,7 +4292,7 @@ function sbBoard() {
   while (box.children.length > at) box.lastChild.remove(); for (const [id, c] of sb.cards) if (!keep.has(id)) { c.e.remove(); sb.cards.delete(id); } if (blank) box.innerHTML = blank; else { const f = document.createElement('p'); f.id = 'sbFrom'; f.textContent = wire.state === 'late' || wire.state === 'offline' ? 'The board is a little behind. Trying to catch up.' : T.id === 'more' ? 'Real games and scores from ESPN. The book has no lines on these, so the house makes its own from how both sides have been playing. Play money only.' : 'Real games, lines and scores from ESPN and DraftKings. Play money only.'; box.append(f); } sbArrows();
 }
 function sbTabs() {
-  const box = s$('Tabs').firstElementChild, now = Date.now(), html = TABS.filter(t => t.id === sb.tab || t.id === 'soccer' || t.id === 'long' || !t.lgs.every(l => wire.knows(l)) || wire.of(t.lgs).some(g => g.st !== 'post' || now - g.t < 30 * 36e5)).map(t => { const n = wire.live(t.lgs); return `<button role="tab" data-tab="${t.id}" aria-selected="${t.id === sb.tab}">${esc(t.name)}${n ? `<b>${n}</b>` : ''}</button>`; }).join('') + '<button class="how" data-how>How it works</button>'; if (box.was !== html) { const x = box.scrollLeft; box.was = html; box.innerHTML = html; box.scrollLeft = x; }
+  const box = s$('Tabs').firstElementChild, now = Date.now(), html = TABS.filter(t => t.id === sb.tab || t.id === 'soccer' || t.id === 'long' || !t.lgs.every(l => wire.knows(l)) || wire.of(t.lgs).some(g => g.st !== 'post' || now - g.t < 30 * 36e5)).map(t => { const n = wire.live(t.lgs); return `<button role="tab" data-tab="${t.id}" aria-selected="${t.id === sb.tab}">${t.id === 'long' ? CUP : ''}${esc(t.name)}${n ? `<b>${n}</b>` : ''}</button>`; }).join('') + '<button class="how" data-how>How it works</button>'; if (box.was !== html) { const x = box.scrollLeft; box.was = html; box.innerHTML = html; box.scrollLeft = x; }
 }
 
 /* ------------------------------------------------------------------
@@ -4341,11 +4358,12 @@ const longOf = (e, M, r) => { const W = wire.who(e.lg, e.y, r[0], r[1]); if (!W)
 function longShut(e, M, id) { if (M.how === 'aw' || !id) return false; const now = Date.now(); if (['nba', 'nhl', 'mlb', 'wnba'].includes(e.lg)) { const [a, b] = ROUNDS[e.lg].map(([n, m, d]) => Date.UTC(e.y + n, m - 1, d)); if (now < a || now > b) return false; } for (const g of wire.games.values()) if (g.lg === e.lg && (g.h.id === id || g.a.id === id) && (g.st === 'in' || now > g.t - 6e4 && now < g.t + 5.5 * 36e5)) return true; return false; }
 /* the same future as the book has it now */
 function longOffer(p) { const e = wire.longs.get(p.ev); if (!e?.m) { if (!e?.busy) wire.long(p.lg); return undefined; } const M = e.m.find(m => m.key === p.x), r = M?.rows.find(r => r[1] === String(p.w)); if (!r || Date.now() > M.by) return null; const W = longOf(e, M, r); return longShut(e, M, W ? W.id : r[0] === 't' ? r[1] : '') ? null : { p: r[2], q: r[3] }; }
-function longPick(v) { const at = v.lastIndexOf('|'), lg = longNow(), e = wire.long(lg), M = e.m?.find(m => m.key === v.slice(0, at)), r = M?.rows.find(r => r[1] === v.slice(at + 1)), W = r && longOf(e, M, r); return W && !longShut(e, M, W.id) ? [{ id: e.key, lg, t: M.by, neu: true, st: 'pre', h: { nm: LEAGUE[lg].name, ab: '' }, a: { nm: longName(lg, e.y), ab: '' } }, W.leg] : null; }
+function longPick(v, lg = longNow()) { const at = v.lastIndexOf('|'), e = wire.long(lg), M = e.m?.find(m => m.key === v.slice(0, at)), r = M?.rows.find(r => r[1] === v.slice(at + 1)), W = r && longOf(e, M, r); return W && !longShut(e, M, W.id) ? [{ id: e.key, lg, t: M.by, neu: true, st: 'pre', h: { nm: LEAGUE[lg].name, ab: '' }, a: { nm: longName(lg, e.y), ab: '' } }, W.leg] : null; }
 const longHave = () => LONGLGS.filter(l => { const e = wire.longs.get(`long:${l}:${longYear(l)}`); return !e?.m || e.m.some(m => m.by > Date.now()); }), longNow = () => { const have = longHave(); return have.includes(sb.fl) ? sb.fl : have[0] || 'nfl'; };
+const longKey = (e, M, r, W) => { const shut = longShut(e, M, W.id), n = W.nm.length; return `<button class="k fu" data-long="${esc(M.key)}|${r[1]}" data-lg="${e.lg}" aria-pressed="${isPicked(legId({ ...W.leg, ev: e.key }))}" aria-label="${esc(W.leg.n)}, ${priceOut(r[2])}"${shut ? ' disabled' : ''}>${W.T ? logo(W.T, 100, false, ' loading="lazy"') || `<i style="${paint(W.T)}"></i>` : '<i></i>'}<span${n > 9 && r[0] === 't' ? ' class="l"' : ''}>${esc(W.nm)}${W.sub ? `<small>${esc(W.sub)}</small>` : ''}</span><b>${shut ? 'Off' : cents(r[2])}</b></button>`; };
 function sbLong() {
   const box = s$('Long'), have = longHave(), lg = longNow(), e = wire.long(lg), now = Date.now(), wide = wideRoom(), L = LEAGUE[lg], PW = box.clientWidth - 8, pad = wide ? 32 : 24;
-  const key = (M, r, W) => { const shut = longShut(e, M, W.id), n = W.nm.length; return `<button class="k fu" data-long="${esc(M.key)}|${r[1]}" aria-pressed="${isPicked(legId({ ...W.leg, ev: e.key }))}" aria-label="${esc(W.leg.n)}, ${priceOut(r[2])}"${shut ? ' disabled' : ''}>${W.T ? logo(W.T, 100, false, ' loading="lazy"') || `<i style="${paint(W.T)}"></i>` : '<i></i>'}<span${n > 9 && r[0] === 't' ? ' class="l"' : ''}>${esc(W.nm)}${W.sub ? `<small>${esc(W.sub)}</small>` : ''}</span><b>${shut ? 'Off' : cents(r[2])}</b></button>`; };
+  const key = (M, r, W) => longKey(e, M, r, W);
   /* the cards of one row: as many prices side by side as leave the fewest gaps, and lists of the same height. Long lists end in a button */
   const row = R => {
     const men = R[0].rows[0][0] === 'a', w = PW / R.length - pad, fit = Math.max(1, Math.floor((w + 6) / ((men ? 250 : wide ? 188 : 150) + 6))), tall = c => R.map(M => Math.ceil(M.rows.length / c)); let c = wide && w < 480 && R.every(M => M.rows.length < 7) ? 1 : fit;
@@ -4354,14 +4372,19 @@ function sbLong() {
   };
   const card = (M, c, most) => {
     const all = sb.all.has(M.key + lg), N = M.rows.length, rows = []; let left = 0; for (const r of M.rows) { if (!all && rows.length >= most) { left++; continue; } const W = longOf(e, M, r); if (W !== false) rows.push(W ? key(M, r, W) : '<span class="k fu wait"></span>'); }
-    return `<div class="fg"><h4>${esc(M.t.replace(/( Division)? winner$/, sortOf(M) === 'div' ? '' : '$&').replace(', regular season', ''))}</h4><div class="fl" style="--c:${c}">${rows.join('')}</div>${left || all && N > most ? `<button class="all" data-all="${esc(M.key + lg)}">${all ? 'Show fewer' : `Show all ${N}`}</button>` : ''}</div>`;
+    return `<div class="fg"><h4>${esc(M.t.replace(/( Division)? winner$/, sortOf(M) === 'div' ? '' : '$&').replace(', regular season', ''))}${M.house ? '<small>House line</small>' : lg === 'cbb' && M.key === 'champ' ? '<small>Wins the Final Four</small>' : ''}</h4><div class="fl" style="--c:${c}">${rows.join('')}</div>${left || all && N > most ? `<button class="all" data-all="${esc(M.key + lg)}">${all ? 'Show fewer' : `Show all ${N}`}</button>` : ''}</div>`;
   };
   const section = S => { const B = []; for (const M of S.L) { const k = sortOf(M), b = k === 'champ' && M.rows.length > 11 && PW > 880 && S.L.length > 1 && !S.L.some(x => sortOf(x) === 'f4') ? 'champ' : k === 'div' ? 'div' : S.id; (B.find(o => o.b === b) || B[B.push({ b, L: [] }) - 1]).L.push(M); } return `<section class="day sec"><h3>${S.t}</h3>${B.flatMap(o => inRows(o.L, o.b === 'champ' ? 1 : Math.floor(PW / (o.b === 'div' ? 280 : 330)))).map(row).join('')}</section>`; };
-  const M = e.m?.filter(m => now < m.by), secs = M ? longSecs(M) : [], one = secs.some(S => S.id === sb.fs) ? sb.fs : '', h = `<div class="pills" role="tablist" aria-label="Leagues with futures">${have.map(l => `<button role="tab" data-fl="${l}" aria-selected="${l === lg}">${esc(LEAGUE[l].name)}</button>`).join('')}</div>${secs.length > 1 ? `<div class="secs" role="tablist" aria-label="Kinds of futures">${[['', 'All']].concat(secs.map(S => [S.id, S.t])).map(([id, t]) => `<button role="tab" data-fs="${id}" aria-selected="${id === one}">${t}</button>`).join('')}</div>` : ''}${M ? M.length ? `<div class="season">${secs.filter(S => !one || S.id === one).map(section).join('')}</div>` : `<div class="day"><div class="blank"><b>No ${esc(L.name)} futures right now</b>They come back with the next season.</div></div>` : `<div class="day">${e.failed ? '<div class="blank"><b>Can’t reach the futures</b>Trying again in a moment.</div>' : '<div class="blank"><b>Getting the futures</b>One moment.</div>'}</div>`}<p class="from">Real futures prices from DraftKings, by way of ESPN. Play money only.</p>`;
+  const M = e.m?.filter(m => now < m.by), secs = M ? longSecs(M) : [], one = secs.some(S => S.id === sb.fs) ? sb.fs : '', h = `<div class="pills" role="tablist" aria-label="Leagues with futures">${have.map(l => `<button role="tab" data-fl="${l}" aria-selected="${l === lg}">${esc(LEAGUE[l].name)}</button>`).join('')}</div>${secs.length > 1 ? `<div class="secs" role="tablist" aria-label="Kinds of futures">${[['', 'All']].concat(secs.map(S => [S.id, S.t])).map(([id, t]) => `<button role="tab" data-fs="${id}" aria-selected="${id === one}">${t}</button>`).join('')}</div>` : ''}${M ? M.length ? `<div class="season">${secs.filter(S => !one || S.id === one).map(section).join('')}</div>` : `<div class="day"><div class="blank"><b>No ${esc(L.name)} futures right now</b>They come back with the next season.</div></div>` : `<div class="day">${e.failed ? '<div class="blank"><b>Can’t reach the futures</b>Trying again in a moment.</div>' : '<div class="blank"><b>Getting the futures</b>One moment.</div>'}</div>`}<p class="from">Real futures prices from DraftKings, by way of ESPN${M?.some(m => m.house) ? '. House lines are worked out from them' : ''}. Play money only.</p>`;
   if (box.was !== h) morph(box, box.was = h);
 }
-/* the way there from a league's own board */
-function sbAhead() { const b = s$('Ahead'), T = tabNow(), lg = T.lgs.length === 1 && AHEAD[T.id] ? T.id : ''; b.hidden = !lg || wire.state === 'walled'; if (!lg) return; const h = `<span><b>${esc(LEAGUE[lg].name)} futures</b><small>${AHEAD[lg]}</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`; b.dataset.ahead = lg; if (b.was !== h) b.innerHTML = b.was = h; }
+/* the way there from a league's own board: a gold plate, and beside it who is out in front, where there is room */
+const CUP = '<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2.4h10v6.4a5 5 0 0 1-10 0zM10.8 13h2.4v3.9h-2.4zM8.5 16.6h7l1.1 5H7.4z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 4.6H3.6v1.5c0 2.3 1.5 3.8 3.8 4M17 4.6h3.4v1.5c0 2.3-1.5 3.8-3.8 4"/></svg>';
+function sbAhead() {
+  const b = s$('Ahead'), T = tabNow(), lg = T.lgs.length === 1 && AHEAD[T.id] ? T.id : '', now = Date.now(), e = lg && wire.state !== 'walled' ? wire.long(lg) : null, live = e?.m?.filter(m => now < m.by), M = live && (live.find(m => m.key === 'champ') || longSecs(live)[0]?.L[0]); b.hidden = !e || !!live && !M; if (b.hidden) return;
+  const wide = wideRoom(), fit = wide ? Math.max(0, Math.min(8, Math.floor((b.clientWidth - 485) / (M?.rows[0][0] === 'a' ? 226 : 176)))) : 3, top = M ? M.rows.slice(0, fit).map(r => [r, longOf(e, M, r)]).filter(x => x[1] !== false) : [], say = !wide && top.length && top.every(x => x[1]) ? top.map(([r, W]) => `${W.T && r[0] === 't' ? W.nm : W.nm.replace(/^\S+ /, '')} ${cents(r[2])}`).join(', ') : AHEAD[lg];
+  const h = `<button class="fgold" data-ahead="${lg}"><i>${CUP}</i><span><b>${esc(LEAGUE[lg].name)} futures</b><small>${esc(say)}</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>${wide && fit > 1 ? `<h4>${M ? esc(M.t) : ''}</h4><div class="fl" style="--c:${fit}">${M ? top.map(([r, W]) => W ? longKey(e, M, r, W) : '<span class="k fu wait"></span>').join('') : '<span class="k fu wait"></span>'.repeat(fit)}</div>` : ''}`; if (b.was !== h) morph(b, b.was = h);
+}
 function longOpen(lg) { sb.fl = lg; sb.tab = sb.S.lg = 'long'; sbSave(); const y = s$('Wall').offsetHeight; if (s$('Roll').scrollTop > y) s$('Roll').scrollTop = y; const w = s$('Tabs').firstElementChild; sbDraw(); requestAnimationFrame(() => requestAnimationFrame(() => { const t = w.querySelector('[data-tab="long"]'); if (t) w.scrollTo({ left: t.offsetLeft - w.offsetLeft - (w.clientWidth - t.offsetWidth) / 2, behavior: house.calm() ? 'auto' : 'smooth' }); })); }
 
 /* ------------------------------------------------------------------
@@ -4499,7 +4522,7 @@ const SPSOUNDS = {
 function sbWire() {
   const all = document.getElementById('place-sports'); all.addEventListener('error', e => { const v = e.target.dataset?.lo; if (!v || noLogo.has(v)) return; noLogo.add(v); for (const i of document.querySelectorAll(`#place-sports img[data-lo="${CSS.escape(v)}"]`)) { i.parentNode.classList.remove('lg'); i.remove(); } sbDraw(); }, true);
   const at = (e, s) => e.target.closest?.(s), tap = () => noise('tap', { gain: .6 });
-  s$('Roll').addEventListener('click', e => { let b; if ((b = at(e, '.k'))) { if (b.dataset.long) { const [g, m] = longPick(b.dataset.long) || []; if (m) sbPick(g, m); return; } if (b.dataset.id) { const g = wire.games.get(sb.game), m = g && wire.menus.get(g.id)?.ids?.get(b.dataset.id); if (m) sbPick(g, m); return; } if (!b.dataset.m) return; const g = wire.games.get(b.closest('.gm').dataset.g), [k, s] = b.dataset.m.split(':'), m = g && canBet(g) && mainLeg(g, k, s); if (m) sbPick(g, m); return; }
+  s$('Roll').addEventListener('click', e => { let b; if ((b = at(e, '.k'))) { if (b.dataset.long) { const [g, m] = longPick(b.dataset.long, b.dataset.lg) || []; if (m) sbPick(g, m); return; } if (b.dataset.id) { const g = wire.games.get(sb.game), m = g && wire.menus.get(g.id)?.ids?.get(b.dataset.id); if (m) sbPick(g, m); return; } if (!b.dataset.m) return; const g = wire.games.get(b.closest('.gm').dataset.g), [k, s] = b.dataset.m.split(':'), m = g && canBet(g) && mainLeg(g, k, s); if (m) sbPick(g, m); return; }
     if ((b = at(e, '.go'))) { const w = b.parentNode.children[1]; w.scrollBy({ left: (b.classList.contains('l') ? -1 : 1) * w.clientWidth * .8, behavior: house.calm() ? 'auto' : 'smooth' }); return; } if (at(e, '[data-back]')) { tap(); return shutGame(); } if ((b = at(e, '[data-sub]'))) { tap(); sb.sub = b.dataset.sub; sb.finding = false; const y = s$('GTabs').offsetTop; if (s$('Roll').scrollTop > y) s$('Roll').scrollTop = y; s$('GIn').innerHTML = ''; { const w = b.parentNode; w.scrollTo({ left: b.offsetLeft - w.offsetLeft - (w.clientWidth - b.offsetWidth) / 2, behavior: house.calm() ? 'auto' : 'smooth' }); } return sbDraw(); } if (at(e, '[data-find]')) { tap(); sb.finding = !sb.finding; s$('GIn').innerHTML = ''; return sbDraw(); }
     if ((b = at(e, '[data-tab]'))) { if (sb.tab === b.dataset.tab) return; sb.tab = sb.S.lg = b.dataset.tab; sbSave(); tap(); const y = s$('Wall').offsetHeight; if (s$('Roll').scrollTop > y) s$('Roll').scrollTop = y; wire.tick(tabNow().lgs, openLegs()); return sbDraw(); } if ((b = at(e, '[data-ahead]'))) { tap(); return longOpen(b.dataset.ahead); } if ((b = at(e, '[data-one]'))) { const T = tabNow().id; if ((sb.one[T] || '') !== b.dataset.one) { tap(); sb.one[T] = b.dataset.one; const y = s$('Wall').offsetHeight; if (s$('Roll').scrollTop > y) s$('Roll').scrollTop = y; sbDraw(); } return; } if ((b = at(e, '[data-fl]'))) { if (sb.fl !== b.dataset.fl) { tap(); sb.fl = b.dataset.fl; sbDraw(); } return; } if ((b = at(e, '[data-fs]'))) { if (sb.fs !== b.dataset.fs) { tap(); sb.fs = b.dataset.fs; const y = s$('Wall').offsetHeight; if (s$('Roll').scrollTop > y) s$('Roll').scrollTop = y; sbDraw(); } return; } if ((b = at(e, '[data-all]'))) { tap(); const k = b.dataset.all; if (!sb.all.delete(k)) sb.all.add(k); return sbDraw(); } if (at(e, '[data-how]')) { tap(); sbTeach(); return s$('How').showModal(); }
     if ((b = at(e, '[data-more]'))) { tap(); return openGame(b.closest('.gm').dataset.g); } if ((b = at(e, '.gm .tm')) && !b.closest('.done')) { tap(); return openGame(b.closest('.gm').dataset.g); } if ((b = at(e, '.day.done .gm'))) { tap(); return openGame(b.dataset.g); } if ((b = at(e, '#sbWall .tv'))) { tap(); return openGame(b.dataset.tv); } });

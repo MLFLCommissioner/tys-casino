@@ -367,7 +367,9 @@ dialog.scroll{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100d
 #place-sports{--led:"Barlow Condensed","Oswald","Arial Narrow",sans-serif;--amber:#ffc44d;--lit:#f6f1e2;--dim:#a9b1ab;--glass:#080a0d;--line:#23282c;--good:#58e08c;--bad:#ff6f61;background:#1c100a url(sports/wall_s.webp) 50% 0/auto 100%;font-family:var(--led);font-variant-numeric:tabular-nums;color:var(--lit);overflow:hidden;overflow:clip}
 #place-sports #sbTop{flex:none;display:flex;align-items:center;gap:8px;padding:8px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));background:linear-gradient(rgba(10,5,3,.72),rgba(10,5,3,.36));box-shadow:0 1px 0 #7a5526,0 8px 20px rgba(0,0,0,.45);position:relative;z-index:3}
 #place-sports #sbTop h2{flex:1;display:flex;justify-content:center}
-#place-sports #sbTop h2 img{display:block;width:100%;max-width:210px;height:auto;filter:drop-shadow(0 0 14px rgba(255,186,92,.34)) drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+#place-sports #sbTop h2{min-width:0;position:relative}
+#place-sports #sbTop h2::before{content:"";position:absolute;inset:-60% -4%;background:radial-gradient(closest-side,rgba(255,190,98,.34),rgba(255,176,78,.12) 58%,transparent);pointer-events:none}
+#place-sports #sbTop h2 img{position:relative;display:block;width:100%;max-width:236px;height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.75))}
 #place-sports .sb-key{min-height:44px;padding:4px 14px;border:0;border-radius:9px;background:linear-gradient(#3a2417,#22130b);box-shadow:inset 0 0 0 1px #8a6530,inset 0 1px 0 1px rgba(255,220,160,.16),0 2px 4px rgba(0,0,0,.5);font:600 18px/1.1 var(--led);color:#f7e7c6}
 #place-sports .sb-key:hover{background:linear-gradient(#482d1c,#2a180e)}
 #place-sports .sb-key:active{background:#1c0f08}
@@ -756,7 +758,7 @@ dialog.scroll{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100d
 @media(min-width:900px) and (min-aspect-ratio:1/1){#place-sports{background:#1c100a url(sports/wall.webp) 50% 0/cover;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) clamp(350px,25vw,470px)}
 #place-sports #sbTop{grid-column:1/-1;padding:11px 22px 12px;gap:12px}
 #place-sports #sbTop h2{order:0}
-#place-sports #sbTop h2 img{max-width:330px}
+#place-sports #sbTop h2 img{max-width:430px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.75))}
 #place-sports #sbTop .sb-key{min-height:46px;padding:4px 18px}
 #place-sports #sbHush{padding:0!important}
 #place-sports #sbBank b{font-size:23px}
@@ -1013,7 +1015,7 @@ dialog.scroll{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100d
   <div class="walk">
   <p id="floorNote" role="status"></p>
   <main class="games">
-    <button class="game wide" data-go="sports"><img src="floor/sports.jpg" alt="" style="object-position:50% 46%"><span class="plate"><h3>Sportsbook</h3><small>New: real games and real lines</small></span><em class="wait" hidden></em></button>
+    <button class="game wide" data-go="sports"><img src="floor/sports.jpg" alt="" style="object-position:50% 46%"><span class="plate"><h3>Ty’s Sportsbook</h3><small>New: real games and real lines</small></span><em class="wait" hidden></em></button>
     <button class="game wide" data-go="anime"><img src="floor/anime.jpg" alt="" style="object-position:50% 58%"><span class="plate"><h3>Maskbreakers</h3><small>Anime slot with boss fights</small></span></button>
     <button class="game" data-go="holdem"><img src="floor/holdem.jpg" alt="" style="object-position:50% 50%"><span class="plate"><h3>Texas Hold’em</h3><small>Cash and tournaments</small></span><em class="wait" hidden></em></button>
     <button class="game" data-go="roulette"><img src="floor/roulette.jpg" alt="" style="object-position:38% 40%"><span class="plate"><h3>Roulette</h3><small>Single-zero wheel</small></span></button>
@@ -1257,7 +1259,7 @@ dialog.scroll{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100d
   <dialog id="anBroke" class="scroll small" aria-labelledby="anHBroke"><h2 id="anHBroke">Not enough for this bet</h2><p id="anBrokeP"></p><div class="acts"><button id="anLower">Lower the bet</button><button id="anReup2" class="go">Re-up $1,000</button></div></dialog>
 </div>
 <div class="place" id="place-sports" data-for="sports" hidden>
-  <header id="sbTop"><button class="sb-key" data-lobby>Floor</button><h2><img src="sports/sign.webp" width="1000" height="167" alt="Sportsbook"></h2><button class="sb-key" id="sbHush" data-hush="all"></button><button class="sb-key" id="sbBank"><span>Cash</span><b id="sbCash"></b></button></header>
+  <header id="sbTop"><button class="sb-key" data-lobby>Floor</button><h2><img src="sports/sign.webp" width="1240" height="223" alt="Ty’s Sportsbook"></h2><button class="sb-key" id="sbHush" data-hush="all"></button><button class="sb-key" id="sbBank"><span>Cash</span><b id="sbCash"></b></button></header>
   <div id="sbRoll">
     <section id="sbWall" aria-label="The screens"></section>
     <nav id="sbTabs" aria-label="Leagues"><div role="tablist"></div></nav>
@@ -1553,7 +1555,7 @@ function openDoors(kept) { for (const i of document.querySelectorAll('.game img,
    open while an update comes in offers to reload, never in the middle
    of a game.
    ------------------------------------------------------------------ */
-const RELEASE = 'a064f8602669', RKEY = 'the-otis-files';
+const RELEASE = '226bcefd89d6', RKEY = 'the-otis-files';
 const release = async () => { const r = await fetch('release.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
 /* before the doors open. It never keeps anybody waiting for long */
 house.fresh = (async () => {

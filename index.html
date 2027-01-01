@@ -1186,7 +1186,7 @@ dialog.shed{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100dvh
 </style>
 </head>
 <body>
-<div class="place nine" id="place-floor" data-for="floor">
+<div class="place nine twelve" id="place-floor" data-for="floor">
   <div class="vista" aria-hidden="true"><div class="shot"><picture><source media="(min-width:600px)" srcset="floor/resort.webp 2720w, floor/resort_l.webp 4480w" sizes="max(100vw, min(289vh, 2982px))"><img src="floor/resort-tall.webp" alt=""></picture></div></div>
   <div class="brow"><header class="marquee"><h1 class="sign"><img src="brand/sign.webp" width="1200" height="960" alt="Ty’s Resort and Casino"><i aria-hidden="true"></i></h1><button id="floorBank"><span>Your cash</span><b id="floorCash">$1,000</b></button></header></div>
   <div class="walk">
@@ -1195,6 +1195,8 @@ dialog.shed{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100dvh
   <main class="games">
     <button class="game wide" data-go="sports"><img src="floor/sports.jpg" alt="" style="object-position:50% 12%"><span class="plate"><h3>Ty’s Sportsbook</h3><small>New: real games and real lines</small></span><em class="wait" hidden></em></button>
     <button class="game wide" data-go="anime"><img src="floor/anime.jpg" alt="" style="object-position:50% 58%"><span class="plate"><h3>Maskbreakers</h3><small>Anime slot with boss fights</small></span></button>
+    <button class="game twin" data-go="panda"><picture><source media="(min-width:1000px) and (min-aspect-ratio:6/5)" srcset="floor/panda-tall.jpg"><img class="at-panda" src="floor/panda.jpg" alt=""></picture><span class="plate"><h3>Panda Bay</h3><small>New: lucky panda slot</small></span></button>
+    <button class="game twin" data-go="hogs"><picture><source media="(min-width:1000px) and (min-aspect-ratio:6/5)" srcset="floor/hogs-tall.jpg"><img class="at-hogs" src="floor/hogs.jpg" alt=""></picture><span class="plate"><h3>Hard Hat Hogs</h3><small>New: pigs vs. wolf</small></span></button>
     <button class="game" data-go="holdem"><img src="floor/holdem.jpg" alt="" style="object-position:50% 50%"><span class="plate"><h3>Texas Hold’em</h3><small>Cash and tournaments</small></span><em class="wait" hidden></em></button>
     <button class="game" data-go="roulette"><img src="floor/roulette.jpg" alt="" style="object-position:38% 40%"><span class="plate"><h3>Roulette</h3><small>Single-zero wheel</small></span></button>
     <button class="game" data-go="blackjack"><img src="floor/blackjack.jpg" alt="" style="object-position:46% 50%"><span class="plate"><h3>Blackjack</h3><small>Pays 3 to 2</small></span><em class="wait" hidden></em></button>
@@ -1933,7 +1935,7 @@ Object.assign(pals, {
    open while an update comes in offers to reload, never in the middle
    of a game.
    ------------------------------------------------------------------ */
-const RELEASE = '9cfbf3ac8c61', RKEY = 'the-otis-files';
+const RELEASE = '751200569ecd', RKEY = 'the-otis-files';
 const release = async () => { const r = await fetch('release.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
 /* before the doors open. It never keeps anybody waiting for long */
 house.fresh = (async () => {

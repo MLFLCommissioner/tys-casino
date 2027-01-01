@@ -922,6 +922,7 @@ dialog.scroll{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100d
 #place-sports .bstc::before{content:"";position:absolute;z-index:-1;right:-14px;top:-12px;width:96px;height:96px;background:#ffd071;opacity:.13;clip-path:polygon(57% 6%,17% 57%,43% 57%,37% 94%,83% 40%,55% 40%)}
 #place-sports .bstc b{font:700 20.5px/1.14 var(--led);text-wrap:balance;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 #place-sports .bstc small,#place-sports .bstq small{font:500 15.5px/1.2 var(--led);color:#f0d4ae}
+#place-sports .bstc .nb{white-space:nowrap}
 #place-sports .bstc>span{display:flex;align-items:baseline;justify-content:flex-end;gap:10px;margin-top:auto}
 #place-sports .bstc s{font:600 20px/1 var(--led);color:#f3b9a8;text-decoration:line-through 2px #ff8f7a}
 #place-sports .bstc em{font:700 31px/1 var(--led);font-style:normal;color:#ffd35f;text-shadow:0 2px 6px rgba(0,0,0,.55)}
@@ -963,7 +964,7 @@ dialog.scroll{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100d
 #place-sports .slim .bstq small{font-size:17px}
 #place-sports #sbBoost h3{font-size:26px;padding:0 8px}
 #place-sports #sbBoost h3 small{font-size:18px}
-#place-sports .bstr{display:grid;scroll-padding:6px;grid-auto-flow:column;grid-auto-columns:minmax(236px,1fr);gap:14px;padding:2px 6px 6px}
+#place-sports .bstr{display:grid;scroll-padding:6px;grid-auto-flow:column;grid-auto-columns:minmax(196px,1fr);gap:14px;padding:2px 6px 6px}
 #place-sports .bstc,#place-sports .bstq{min-height:140px;padding:14px 15px 13px}
 #place-sports .bstc b,#place-sports .bstq b{font-size:22px}
 #place-sports .bstc small,#place-sports .bstq small{font-size:16.5px}
@@ -1643,7 +1644,7 @@ function openDoors(kept) { for (const i of document.querySelectorAll('.game img,
    open while an update comes in offers to reload, never in the middle
    of a game.
    ------------------------------------------------------------------ */
-const RELEASE = '691d3b8c6643', RKEY = 'the-otis-files';
+const RELEASE = '107b24284c9c', RKEY = 'the-otis-files';
 const release = async () => { const r = await fetch('release.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
 /* before the doors open. It never keeps anybody waiting for long */
 house.fresh = (async () => {

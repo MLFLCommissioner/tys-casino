@@ -1784,7 +1784,7 @@ Object.assign(pals, {
    open while an update comes in offers to reload, never in the middle
    of a game.
    ------------------------------------------------------------------ */
-const RELEASE = 'd5417e111102', RKEY = 'the-otis-files';
+const RELEASE = '3600e637eb9a', RKEY = 'the-otis-files';
 const release = async () => { const r = await fetch('release.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
 /* before the doors open. It never keeps anybody waiting for long */
 house.fresh = (async () => {
@@ -7926,7 +7926,7 @@ class Party {
   get left() { return this.ends ? (this.ends - pals.now) / 1000 : null; }
   hear(t, m) {
     if (t === 'people') return this.strip(), this.g.crowd?.(); if (t === 'mood') return this.g.mood?.(m.who, m.k); if (t === 'back') return; if (t === 'again') { if (this.n !== null) { this.n = null; this.say('look'); } return; } if (t === 'gone') { this.n = null; this.run++; this.line = []; this.g.cut(); return; }
-    if (t === 'look') { /* chips you have just put down stay down: the same round is still open */ const mine = this.g.S.bets; if (m.stage === 'bet' && this.stage === 'bet' && m.round === this.round && mine && addUp_(mine)) m.held = { ...mine }; this.run++; this.line = []; this.going = false; this.n = m.n; this.round = m.round; this.stage = m.stage; this.bets = m.bets || {}; this.ready = new Set(m.ready || []); this.ends = m.ends || 0; this.nets = {}; this.turn = ''; desk.room.tasks.length = 0; this.g.speed = this.g.rush = 1; this.g.look(m); if (m.held) this.tell(this.g.S.bets); this.strip(); return; }
+    if (t === 'look') { /* chips you have just put down stay down: the same round is still open */ const mine = this.g.S.bets; if (m.stage === 'bet' && this.stage === 'bet' && m.round === this.round && mine && addUp_(mine)) m.held = { ...mine }; this.run++; this.line = []; this.going = false; this.n = m.n; this.round = m.round; this.stage = m.stage; this.bets = m.bets || {}; this.ready = new Set(m.ready || []); this.ends = m.ends || 0; this.nets = {}; this.turn = ''; desk.room.tasks.length = 0; this.g.speed = this.g.rush = 1; this.g.look(m); if (m.held) this.tell(this.g.S.bets); pals.cash(); this.strip(); return; }
     if (this.n === null) return; if (m.n !== this.n + 1) { this.n = null; this.say('look'); return; } this.n = m.n; this.line.push([t, m]); this.pump();
   }
   async pump() { if (this.going) return; this.going = true; const run = this.run; while (this.line.length) { const [t, m] = this.line.shift(); if (m.round) this.round = m.round; try { const f = this['on_' + t] ? this['on_' + t](m) : null; await (this.g['on_' + t]?.(m) ?? f); } catch (e) { console.error(e); } if (run !== this.run) return; } this.going = false; }

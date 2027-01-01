@@ -1933,7 +1933,7 @@ Object.assign(pals, {
    open while an update comes in offers to reload, never in the middle
    of a game.
    ------------------------------------------------------------------ */
-const RELEASE = '4a4da72cd4f6', RKEY = 'the-otis-files';
+const RELEASE = '9cfbf3ac8c61', RKEY = 'the-otis-files';
 const release = async () => { const r = await fetch('release.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
 /* before the doors open. It never keeps anybody waiting for long */
 house.fresh = (async () => {
@@ -4247,7 +4247,7 @@ class Bay extends Stage5 {
     this.panda(lit, Y); if ((tall || this.mid) && this.drop > .01) this.signs(lit); this.foreground(); this.leaves(lit, 1); this.curtain = !!this.bal; this.banner({ ray: [1, .8, .35] }); if (this.bal) this.balance();
   }
   /* him: on the roof on a phone, on the bank beside the gate where there is room */
-  panda(lit, Y) { const q = this.cast.pan?.q; if (!q) return; const s = this.ps / 1020; if (this.tall) { this.bit('glow', this.cx, this.roofY + this.C * 1.18 + Y, this.C * 2.1, this.C * .60, { flat: 1, tint: [0, .05, .02], a: .85 }); } else this.bit('glow', this.px, this.py - this.ps * .02, this.ps * .95, this.ps * .16, { flat: 1, tint: [0, .03, .02], a: .8 }); this.dolls.draw('panda1', this.px, this.py + Y * .8, s, q, { hook: [470, 925], tint: lit }); }
+  panda(lit, Y) { const q = this.cast.pan?.q; if (!q) return; const s = this.ps / 1020; if (this.tall) { this.bit('glow', this.cx, this.roofY + this.C * 1.18 + Y, this.C * 2.1, this.C * .60, { flat: 1, tint: [0, .05, .02], a: .85 }); } else this.bit('glow', this.px, this.py - this.ps * .02, this.ps * .95, this.ps * .16, { flat: 1, tint: [0, .03, .02], a: .8 }); const o = { hook: [470, 925], tint: lit }, id = this.dolls.kin.pandab.id; this.dolls.draw('pandab', this.px, this.py + Y * .8, s, q, o); this.dolls.draw('pandarm', this.px, this.py + Y * .8, s, { ...q, limbs: [q.limbs[id.arm], q.limbs[id.leaf]] }, o); }
   /* evening: paper lanterns going up over the river */
   night(E) { const { w, h, t, P } = this; for (const L of this.sky) { const y = h * (1.05 - ((L.y + t * (.011 + .012 * L.z)) % 1.15)), x = w * L.x + Math.sin(t * .5 + L.p) * w * .02, z = h * .085 * L.z * L.z + 7, a = E * clamp((h * .78 - y) / (h * .12)); if (a < .01) continue; this.bit('glow', x, y, z * 3.4, z * 3.4, { tint: [1, .50, .16], a: .62 * a, add: 1 }); this.kit('lantern', x, y + z * .18, z * .62, z * .62 * 420 / 208, { a, tint: [1, .86, .72], turn: .08 * Math.sin(t * .9 + L.p) }); this.bit('glow', x, y, z * .9, z * .9, { tint: [1, .72, .3], a: .7 * a, add: 1 }); } P.put(P.white, this.cx, h * .5, w, h, { add: 1, tint: [.10, .03, .06], a: .35 * E }); }
   /* a few bamboo leaves on the wind: some behind the gate, some in front */
@@ -4294,20 +4294,20 @@ class PandaBay extends Machine5 {
   constructor() {
     super({ p: 'pb', place: 'panda', key: 'panda-bay', title: 'Panda Bay', dialog: 'jade', top: YINYANG, grid: [TURTLE, TURTLE, BAY_A, TURTLE, PANDA, PANDA, MEDAL, TURTLE, BAY_Q, YINYANG, PANDA, BAY_J, BAY_9, TEAPOT, LANTERN], counts: [['free', 'Free game rounds'], ['games', 'Free games played'], ['traded', 'Prizes taken']],
       noise: new Noise5('panda', PBSOUNDS, 'pb:'), tunes: tunes5('panda', PBTUNES, ['dragon', 'tea'], ['festival']) });
-    this.hello = 'Welcome to Panda Bay'; this.font = '400 20px "Yeseva One"'; this.sheets = { always: ['symbols', 'parts', 'bed', 'figs', 'words', 'turn', 'balance', 'd-panda1', 'd-panda2', 'd-turtle1'], tall: ['tall', 'roof'], wide: ['wide', 'roofwide', 'scroll'] };
+    this.hello = 'Welcome to Panda Bay'; this.font = '400 20px "Yeseva One"'; this.sheets = { always: ['symbols', 'parts', 'bed', 'figs', 'words', 'turn', 'balance', 'd-pandab', 'd-pandarm', 'd-panda2', 'd-turtle1'], tall: ['tall', 'roof'], wide: ['wide', 'roofwide', 'scroll'] };
   }
   stage(c) { return new Bay(c); }
   cast() {
-    const W = this.W; W.cast.pan = new Actor5(W.dolls.kin.panda1, { mid: [510, 300], foot: [500, 925], ears: ['earl', 'earr'], eye: 6, idle: (q, t, A, calm) => { const k = calm ? .3 : 1, L = n => A.limb(q, n), w = Math.sin(t * .83) * .6 + Math.sin(t * .47 + 1) * .4; L('arm').a += .050 * w * k; L('leaf').a += (.05 * Math.sin(t * 1.9) + .03 * Math.sin(t * 3.1)) * k; const b = .012 * Math.sin(t * 1.75); L('belly').sx += b; L('belly').sy += b; L('footl').a += .045 * Math.sin(t * 1.15) * k; L('footr').a -= .045 * Math.sin(t * 1.15 + .9) * k; } });
+    const W = this.W; W.cast.pan = new Actor5(W.dolls.kin.pandab, { mid: [510, 300], foot: [500, 925], ears: ['earl', 'earr'], eye: 6, idle: (q, t, A, calm) => { const k = calm ? .3 : 1, L = n => A.limb(q, n), w = Math.sin(t * .83) * .6 + Math.sin(t * .47 + 1) * .4; L('arm').a += .050 * w * k; L('leaf').a += (.05 * Math.sin(t * 1.9) + .03 * Math.sin(t * 3.1)) * k; const b = .012 * Math.sin(t * 1.75); L('belly').sx += b; L('belly').sy += b; L('footl').a += .045 * Math.sin(t * 1.15) * k; L('footr').a -= .045 * Math.sin(t * 1.15 + .9) * k; } });
   }
   /* ---- what he does ---- */
   act(kind, o = {}) {
-    const A = this.W.cast.pan, L = (q, n) => A.limb(q, n); if (kind === 'wave') return A.act(1.7, (p, q, s) => { const k = arch(p, .18, .25); L(q, 'arm').a += (.16 + .15 * Math.sin(s * 11)) * k; L(q, 'leaf').a += .12 * Math.sin(s * 11 - 1) * k; L(q, 'head').a += .05 * Math.sin(s * 5.5) * k; q.shut = [k * .96, k * .96]; L(q, 'footl').a += .12 * Math.sin(s * 11) * k; L(q, 'footr').a -= .12 * Math.sin(s * 11) * k; });
-    if (kind === 'joy') return A.act(o.sec || 3, (p, q, s) => { const k = arch(p, .08, .12), b = Math.abs(Math.sin(s * 7.2)); L(q, 'arm').a += (.20 + .22 * Math.sin(s * 14.4)) * k; L(q, 'leaf').a += .14 * Math.sin(s * 14.4 - 1) * k; L(q, 'head').dy -= 10 * b * k; L(q, 'head').a += .07 * Math.sin(s * 7.2) * k; L(q, 'footl').a += .22 * Math.sin(s * 14.4) * k; L(q, 'footr').a -= .22 * Math.sin(s * 14.4) * k; L(q, 'earl').a -= .10 * b * k; L(q, 'earr').a += .10 * b * k; q.shut = [k, k]; });
+    const A = this.W.cast.pan, L = (q, n) => A.limb(q, n); if (kind === 'wave') return A.act(1.7, (p, q, s) => { const k = arch(p, .18, .25); L(q, 'arm').a -= (.11 + .13 * Math.sin(s * 10)) * k; L(q, 'leaf').a -= .11 * Math.sin(s * 10 - 1) * k; L(q, 'head').a += .05 * Math.sin(s * 5.5) * k; q.shut = [k * .96, k * .96]; L(q, 'footl').a += .12 * Math.sin(s * 11) * k; L(q, 'footr').a -= .12 * Math.sin(s * 11) * k; });
+    if (kind === 'joy') return A.act(o.sec || 3, (p, q, s) => { const k = arch(p, .08, .12), b = Math.abs(Math.sin(s * 7.2)); L(q, 'arm').a -= (.14 + .15 * Math.sin(s * 11)) * k; L(q, 'leaf').a -= .12 * Math.sin(s * 11 - 1) * k; L(q, 'head').dy -= 10 * b * k; L(q, 'head').a += .07 * Math.sin(s * 7.2) * k; L(q, 'footl').a += .22 * Math.sin(s * 14.4) * k; L(q, 'footr').a -= .22 * Math.sin(s * 14.4) * k; L(q, 'earl').a -= .10 * b * k; L(q, 'earr').a += .10 * b * k; q.shut = [k, k]; });
     if (kind === 'nod') return A.act(.9, (p, q) => { const k = Math.sin(p * Math.PI * 2) * (1 - p); q.pitch += .16 * k; L(q, 'head').dy += 8 * k; });
-    if (kind === 'oh') return A.act(1.1, (p, q) => { const k = arch(p, .1, .4); L(q, 'head').dy -= 12 * k; q.pitch -= .14 * k; L(q, 'earl').a -= .12 * k; L(q, 'earr').a += .12 * k; L(q, 'arm').a += .10 * k; });
+    if (kind === 'oh') return A.act(1.1, (p, q) => { const k = arch(p, .1, .4); L(q, 'head').dy -= 12 * k; q.pitch -= .14 * k; L(q, 'earl').a -= .12 * k; L(q, 'earr').a += .12 * k; L(q, 'arm').a -= .08 * k; });
     if (kind === 'down') return A.act(1.5, (p, q) => { const k = arch(p, .25, .35); q.pitch += .13 * k; L(q, 'head').dy += 9 * k; L(q, 'earl').a -= .10 * k; L(q, 'earr').a += .10 * k; L(q, 'leaf').a -= .10 * k; q.shut = [.45 * k, .45 * k]; });
-    if (kind === 'yawn') return A.act(2.2, (p, q) => { const k = arch(p, .35, .3); L(q, 'head').a -= .09 * k; q.pitch -= .10 * k; q.shut = [k, k]; L(q, 'belly').sy += .03 * k; L(q, 'arm').a += .08 * k; });
+    if (kind === 'yawn') return A.act(2.2, (p, q) => { const k = arch(p, .35, .3); L(q, 'head').a -= .09 * k; q.pitch -= .10 * k; q.shut = [k, k]; L(q, 'belly').sy += .03 * k; L(q, 'arm').a -= .07 * k; });
   }
   tapped(x, y) { const W = this.W; if (this.phase !== 'idle' || Math.hypot(x - W.px, y - (W.py - W.ps * .55)) > W.ps * .42) return false; this.idle = 14; if (!W.cast.pan.busy) { const k = this.poked = ((this.poked ?? -1) + 1) % 3; this.act(['wave', 'oh', 'joy'][k], { sec: 1.8 }); this.ss(['leaves', 'knock1', 'leaves'][k], { gain: .5 }); } return true; }
   seen(x, y) { const W = this.W; if (this.phase === 'idle') W.cast.pan.watch(clamp((x - W.px) / (W.w * .4), -1, 1), clamp((y - W.py + W.ps * .66) / (W.h * .5), -1, 1), 1.2); }

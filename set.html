@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>Set tab</title><pre id=o></pre><script>
+/* for the check browser only: which tab of the sportsbook opens. set.html#more */
+const o=document.getElementById('o');const K=Object.keys(localStorage);let n=0;for(const k of K){try{const v=JSON.parse(localStorage[k]);const S=v&&v.lg!==undefined?v:v&&v.v&&v.v.lg!==undefined?v.v:null;if(S){S.lg=location.hash.slice(1);localStorage[k]=JSON.stringify(v);n++}}catch{}}o.textContent='keys '+K.join(' ')+' set '+n;
+</script>

@@ -876,11 +876,11 @@ const middle = over => { let k = 0; while (over(k + .5) > .5) k++; return k && M
 const rowsFor = K => { const [L, M] = FEED[K], out = {}; for (const n in L) out[L[n]] = [+n, 0]; for (const n in M) (out[M[n]] ??= [0, 0])[1] = +n; return out; };
 const LADDER = { pts: [5, 10, 15, 20, 25, 30, 35, 40], reb: [2, 4, 6, 8, 10, 12, 14, 16], ast: [2, 4, 6, 8, 10, 12, 14], tpm: [1, 2, 3, 4, 5, 6, 7], stl: [1, 2, 3, 4], blk: [1, 2, 3, 4, 5], 'pts+reb+ast': [10, 15, 20, 25, 30, 35, 40, 45, 50], 'pts+reb': [10, 15, 20, 25, 30, 35, 40], 'pts+ast': [10, 15, 20, 25, 30, 35, 40], sog: [1, 2, 3, 4, 5, 6, 7], 'g+a': [1, 2, 3, 4], a: [1, 2, 3] };
 /* g: the game. A, H: what boilMen says about the two teams. Back come the rows, [number of the bet, athlete, null, line or so many, "or more", price], and who everybody is */
-function houseMen(g, A, H) {
+function houseMen(g, A, H, spy) {
   const K = LEAGUE[g.lg].kind === 'hh' ? 'bb' : LEAGUE[g.lg].kind, w = world(g), pr = [], nm = {}; if (!w?.H || !FEED[K]) return { pr, nm }; const avg = X => { let s = 0; for (let i = 0; i < w.n; i++) s += X[i]; return s / w.n; }, want = { h: avg(w.H), a: avg(w.A) }, no = rowsFor(K);
   const row = (type, id, v, plus = 0, price = null) => { if (type) pr.push([type, id, null, v, plus, price]); }, know = (m, s) => { nm[m[0]] = [m[1], m[2], s]; };
   /* a line with a price on both sides of it, and a ladder of "so many or more" */
-  const line = (st, id, over, rungs = true) => { const l = middle(over), p = over(l); row(no[st]?.[0], id, l, 0, quote(p, .062)); row(no[st]?.[0], id, l, 0, quote(1 - p, .062)); if (rungs && no[st]?.[1]) for (const v of LADDER[st] || []) { const q = over(v - .5); if (q > .02 && q < .955) row(no[st][1], id, v, 1, quote(q, .075)); } };
+  const line = (st, id, over, rungs = true) => { spy?.(st, id, over); const l = middle(over), p = over(l); row(no[st]?.[0], id, l, 0, quote(p, .062)); row(no[st]?.[0], id, l, 0, quote(1 - p, .062)); if (rungs && no[st]?.[1]) for (const v of LADDER[st] || []) { const q = over(v - .5); if (q > .02 && q < .955) row(no[st][1], id, v, 1, quote(q, .075)); } };
   for (const s of ['a', 'h']) {
     const T = s === 'a' ? A : H, V = s === 'a' ? H : A, t = s === 'a' ? g.a : g.h, usual = t.avg?.[0], f = usual > 0 ? within(want[s] / usual, .68, 1.38) : 1, lead = want[s] - want[s === 'a' ? 'h' : 'a']; if (!T?.m.length) continue;
     if (K === 'bb') {
@@ -911,7 +911,7 @@ function houseMen(g, A, H) {
 const squads = new Map(), keepFor = (key, ms, f) => { const had = squads.get(key), now = Date.now(); if (had && now - had.at < ms) return had.p; const p = f().catch(e => { squads.delete(key); throw e; }); squads.set(key, { at: now, p }); if (squads.size > 80) squads.delete(squads.keys().next().value); return p; };
 JOBS.men = async m => {
   const g = m.g, L = LEAGUE[g.lg], K = L.kind === 'hh' ? 'bb' : L.kind, at = `https://site.web.api.espn.com/apis/site/v2/sports/${L.sport}/${L.league}/teams/`, y = longYear(g.lg === 'wcbb' ? 'cbb' : g.lg);
-  const T = await Promise.all([g.a, g.h].map(t => keepFor(`${g.lg}/${t.id}`, 2.5 * 36e5, async () => { const [d, r] = await Promise.all([get(`${at}${t.id}/athletes/statistics?region=us&lang=en&contentorigin=espn&season=${y}&seasontype=2`), get(`${at}${t.id}/roster?region=us&lang=en`).catch(() => null)]); return boilMen(d, K, squadOf(r)); }))); return houseMen(g, T[0], T[1]);
+  const T = await Promise.all([g.a, g.h].map(t => keepFor(`${g.lg}/${t.id}`, 2.5 * 36e5, async () => { const [d, r] = await Promise.all([get(`${at}${t.id}/athletes/statistics?region=us&lang=en&contentorigin=espn&season=${y}&seasontype=2`), get(`${at}${t.id}/roster?region=us&lang=en`).catch(() => null)]); return boilMen(d, K, squadOf(r)); }))); return houseMen(g, T[0], T[1], m.spy);
 };
 
 return {LEAGUES,LEAGUE,JOBS,world,menu,together,legId,priceOut,timesOf,spreadOf,share,half,lineOut,grade,boil,quote,noCut,covers,overs,thin,standing};})();const {LEAGUES,LEAGUE,JOBS,world,menu,together,legId,priceOut,timesOf,spreadOf,half,grade,boil,noCut,covers,overs,thin,standing}=B;

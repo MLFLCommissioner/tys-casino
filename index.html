@@ -899,6 +899,10 @@ dialog.scroll{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100d
 #place-sports .mt b .l{font-size:inherit}
 }
 #place-sports #sbAhead .fgold:only-child{grid-column:1/-1}
+#place-sports .gm header b,#place-sports .gm header em{flex:none}
+#place-sports .gm header i{flex:0 1 auto;min-width:0}
+#place-sports .gm header em{max-width:42%}
+#place-sports .day.done .gm .k{display:none}
 #place-otis{color-scheme:dark;--red:#c8172a;--deep:#7c0c1a;--wine:#2a0815;--gold:#ffc83d;--cream:#fff4de;--ink:#2a0815;--teal:#0b4a57;--fat:"Bagel Fat One","Arial Rounded MT Bold","Arial Black",sans-serif}
 #place-otis *{box-sizing:border-box;min-width:0}
 #place-otis,#place-otis{height:100%}
@@ -1568,7 +1572,7 @@ function openDoors(kept) { for (const i of document.querySelectorAll('.game img,
    open while an update comes in offers to reload, never in the middle
    of a game.
    ------------------------------------------------------------------ */
-const RELEASE = 'e38ab8d862ec', RKEY = 'the-otis-files';
+const RELEASE = 'e0cd209fb418', RKEY = 'the-otis-files';
 const release = async () => { const r = await fetch('release.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
 /* before the doors open. It never keeps anybody waiting for long */
 house.fresh = (async () => {
@@ -4009,6 +4013,8 @@ const numIn = v => v === '' || v === null || v === undefined || !Number.isFinite
 /* a team's logo, as the short end of its address: "nfl/scoreboard/bal.png". A star in front: there is one drawn for dark backgrounds too */
 const logoIn = c => { const m = /\/i\/teamlogos\/([\w-]+)\/500\/((?:[\w-]+\/)*[\w-]+\.png)$/.exec(c.logo || ''); return m ? (/\/500-dark\//.test(c.logoDark || '') ? '*' : '') + m[1] + '/' + m[2] : ''; };
 /* one game off the board. Scores are null before the start. o: lines as sp [home spread, its price, the away price], ou [total, over, under], ml [home, away, draw]; a price of null is off the board. live: they are being taken while it is played */
+/* "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic", "... presented by ...": what it is called without the trimmings */
+const inShort = v => String(v || '').replace(/^College Football Playoff/i, 'Playoff').replace(/ at the /i, ', ').replace(/\s+(presented|pres\.?|powered) by .+$/i, '').trim();
 function boil(d, lg) {
   const out = [], L0 = LEAGUE[lg], K = L0.kind, fight = K === 'mma', soccer = K === 'sc';
   for (const s of d?.sports || []) for (const L of s.leagues || []) for (const e of L.events || []) {
@@ -4026,7 +4032,7 @@ function boil(d, lg) {
     }
     const q = e.situation, own = String(q?.possession ?? e.possessionTeamId ?? ''), P = q?.lastPlay, wp = P?.probability?.homeWinPercentage;
     const sit = st === 'in' && q ? { play: String(P?.shortText || P?.text || '').slice(0, 140), wp: Number.isFinite(wp) ? wp : null, pos: own && own === h.id ? 'h' : own && own === a.id ? 'a' : '', dd: String(q.shortDownDistanceText || e.downDistanceText || ''), spot: String(q.possessionText || e.possessionText || ''), yl: q.down > 0 && Number.isFinite(q.yardLine) ? q.yardLine : null, togo: q.down > 0 && q.distance > 0 ? q.distance : null, bases: q.outs === undefined && q.onFirst === undefined ? null : [!!q.onFirst, !!q.onSecond, !!q.onThird], outs: Number.isFinite(q.outs) ? q.outs : null } : null;
-    const g = { id: String(fight ? e.competitionId || e.id : e.id), lg, t, tbd: e.timeValid === false, st, off, done: st === 'post' && T.completed !== false, sd: String(T.shortDetail || e.summary || ''), clk: String(e.fullStatus?.displayClock || e.clock || ''), per, half: /HALFTIME/.test(T.name || ''), brk: /HALFTIME|END_PERIOD|END_OF/.test(T.name || ''), et: /AET|PEN$|SHOOTOUT|EXTRA|OVERTIME/.test(T.name || '') || soccer && per > 2, tv: String(e.broadcast || ''), note: String(e.note || e.notes?.[0]?.headline || ''), ven: String(e.location || ''), neu: !!e.neutralSite, h, a, o, sit };
+    const g = { id: String(fight ? e.competitionId || e.id : e.id), lg, t, tbd: e.timeValid === false, st, off, done: st === 'post' && T.completed !== false, sd: String(T.shortDetail || e.summary || ''), clk: String(e.fullStatus?.displayClock || e.clock || ''), per, half: /HALFTIME/.test(T.name || ''), brk: /HALFTIME|END_PERIOD|END_OF/.test(T.name || ''), et: /AET|PEN$|SHOOTOUT|EXTRA|OVERTIME/.test(T.name || '') || soccer && per > 2, tv: String(e.broadcast || ''), note: inShort(e.note || e.notes?.[0]?.headline), ven: String(e.location || ''), neu: !!e.neutralSite, h, a, o, sit };
     if (fight) { g.card = String(e.id); g.ord = numIn(e.matchNumber) || 50; g.ttl = String(e.name || ''); g.neu = true; g.rds = +(/(\d+)\s*Rnd/i.exec(e.description || '') || [])[1] || 3; if (g.done) { const r = e.fullStatus?.result || {}, n = String(r.name || '') + ' ' + String(r.displayName || ''), c = /^(\d+):(\d\d)/.exec(g.clk); g.fin = { w: h.won ? 'h' : a.won ? 'a' : null, m: /no.?contest|overturn/i.test(n) ? 'nc' : /decision/i.test(n) ? h.won || a.won ? 'dec' : 'draw' : /draw/i.test(n) ? 'draw' : /sub/i.test(n) ? 'sub' : /ko|tko|stoppage|dq|disq/i.test(n) ? 'ko' : 'nc', r: per || g.rds, sec: c ? +c[1] * 60 + +c[2] : 300, R: g.rds, t: String(r.displayName || '') }; } }
     out.push(g);
   }
@@ -4058,7 +4064,7 @@ function boilTennis(d, lg, ranks) {
   const out = [], want = lg === 'atp' ? 'mens-singles' : 'womens-singles', tidy = x => String(x || '').replace(/\s+/g, ' ').trim(); for (const E of d?.events || []) for (const G of E.groupings || []) for (const c of G.competitions || []) {
     if (c.type?.slug !== want || !c.id) continue; const side = w => { const p = (c.competitors || []).find(x => x.homeAway === w), A = p?.athlete, full = tidy(A?.displayName); if (!(+p?.id > 0) || !full || /^(tbd|tba|bye|qualifier)/i.test(full)) return null; const rk = ranks?.[p.id], last = tidy(A.shortName).replace(/^(?:\S{1,3}\.[ -]?)+/, ''), nm = last.length > 1 && full.endsWith(last) ? last : full.includes(' ') ? full.slice(full.indexOf(' ') + 1) : full, L = (p.linescores || []).map(x => numIn(x.value) || 0); return { id: String(p.id), ab: nm.normalize('NFD').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(), nm, full, col: '', alt: '', sc: null, ls: L, set: (p.linescores || []).filter(x => x.winner === true).length, rec: rk ? `No. ${rk[0]}` : '', rk: 0, lo: logoIn({ logo: A.flag?.href }), pts: rk?.[1] || 0, ...(p.winner === true ? { won: 1 } : {}) }; };
     const h = side('home'), a = side('away'), t = Date.parse(c.date), T = c.status?.type || {}, st = T.state === 'in' || T.state === 'post' ? T.state : 'pre'; if (!h || !a || !Number.isFinite(t) || !h.pts && !a.pts) continue; if (st !== 'pre') for (const x of [h, a]) x.sc = x.ls.reduce((s, v) => s + v, 0); const quit = /RETIRE|WALKOVER|ABANDON|CANCEL|POSTPONED|FORFEIT|DEFAULT/i.test(T.name || ''), best = E.major === true && lg === 'atp' ? 5 : 3, line = a.ls.map((v, i) => `${v}–${h.ls[i] ?? 0}`).join(', ');
-    const g = { id: String(c.id), lg, t, tbd: c.timeValid === false, st, off: quit, done: st === 'post' && !quit, sd: String(T.shortDetail || ''), clk: '', per: Math.max(1, a.ls.length, h.ls.length), half: false, brk: false, et: false, tv: String(c.broadcast || ''), note: tidy(c.round?.displayName), ven: tidy(c.venue?.court || c.venue?.fullName), neu: true, h, a, o: null, sit: st === 'in' ? { play: line, wp: null, pos: '', dd: '', spot: '', yl: null, togo: null, bases: null, outs: null } : null, grp: tidy(E.name), best, line, sus: /SUSPEND|DELAY/i.test(T.name || '') }; if (st !== 'post' && !quit && !g.sus) g.o = tennisLine(g, ranks); out.push(g);
+    const g = { id: String(c.id), lg, t, tbd: c.timeValid === false, st, off: quit, done: st === 'post' && !quit, sd: String(T.shortDetail || ''), clk: '', per: Math.max(1, a.ls.length, h.ls.length), half: false, brk: false, et: false, tv: String(c.broadcast || ''), note: tidy(c.round?.displayName), ven: tidy(c.venue?.court || c.venue?.fullName), neu: true, h, a, o: null, sit: st === 'in' ? { play: line, wp: null, pos: '', dd: '', spot: '', yl: null, togo: null, bases: null, outs: null } : null, grp: inShort(tidy(E.name)), best, line, sus: /SUSPEND|DELAY/i.test(T.name || '') }; if (st !== 'post' && !quit && !g.sus) g.o = tennisLine(g, ranks); out.push(g);
   } return out;
 }
 /* who wins, by how many ranking points each has: men over three sets, men over five, women. From the same 15,000 matches */

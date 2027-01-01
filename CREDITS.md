@@ -8,6 +8,8 @@ By Kevin MacLeod (https://incompetech.com), licensed under Creative Commons Attr
 
 - Silverback Safari: Zanzibar, Digya, Whimsy Groove, Bumba Crossing, Kumasi Groove, Chee Zee Jungle, Tafi Maradi
 - Maskbreakers: El Magicia, Big Rock, Zap Beat, Bet You Can, Summon the Rawk, Exhilarate
+- Panda Bay: Dragon and Toast, Tea Roots, Eastern Thought, Ishikari Lore, Cherry Blossom
+- Hard Hat Hogs: River Valley Breakdown, Wagon Wheel, Fiddles McGinty, The Builder, Scheming Weasel, Winner Winner!
 - Velvet Flush: Lobby Time, Bossa Antigua, Backbay Lounge, George Street Shuffle, Vegas Glitz
 
 ## Recordings
@@ -20,14 +22,18 @@ Licensed under Creative Commons Attribution 3.0 (https://creativecommons.org/lic
 - node_dug_glass by cmusounddesign, Tomlija and lsprice
 - node_dug_ice by Angel_Perez_Grandi
 - thunder_03 by juskiddink
-- wind by Jonathan Shaw (InspectorJ)
+- wind and door_creak by Jonathan Shaw (InspectorJ)
+- airplane_prop by jakobthiesen
+- pig_snort by yottasounds
+- wolf_snarl by newagesoup
+- tool_break by HerbertBoland
 
-In the public domain (CC0), with thanks: J0ck0, AntumDeluge, felix.blume, vataaa, foxen10, 0_ciz, reelworldstudio, Josh74000MC, DSOADigital, Jc Guan, GB01, Anthousai, Kenney, denao270, mrickey13, BranndyBottle, JuanD20, JuveriSetila, studiomandragore, FlashTrauma, Tobiasz Karoń, Julien Matthey, 16FThumaF, Ned Bouhalassa, lolamadeus, Gniffelbaf, LamaMakesMusic, bajko, Joseph Sardin (BigSoundBank), f_ilippo (the roulette ball, recorded at the Casino d’Evian), the Versilian Community Sample Library and VSCO 2 Community Edition by Versilian Studios, and Virtuosity Drums.
+In the public domain (CC0), with thanks: J0ck0, AntumDeluge, felix.blume, vataaa, foxen10, 0_ciz, reelworldstudio, Josh74000MC, DSOADigital, Jc Guan, GB01, Anthousai, Kenney, denao270, mrickey13, BranndyBottle, JuanD20, JuveriSetila, studiomandragore, FlashTrauma, Tobiasz Karoń, Julien Matthey, 16FThumaF, Ned Bouhalassa, lolamadeus, greenvwbeetle, Department64, ivolipa, MediaCollege.com, killyourpepe, Sheyvan, qubodup, Gniffelbaf, LamaMakesMusic, bajko, Joseph Sardin (BigSoundBank), f_ilippo (the roulette ball, recorded at the Casino d’Evian), the Versilian Community Sample Library and VSCO 2 Community Edition by Versilian Studios, and Virtuosity Drums.
 
 ## Pictures
 
 - Keno: photographs by Doug Smith and Jim Peaco (National Park Service), Yellowstone National Park, NASA/GSFC/Arizona State University and The Metropolitan Museum of Art, and a painting by Lawrence Alma-Tadema (1885), all in the public domain or CC0.
-- The characters and animals of Maskbreakers and Silverback Safari started as pictures from the free generator at https://vheer.com and were cut out, repainted and rigged for this casino.
+- The characters and animals of Maskbreakers, Silverback Safari, Panda Bay and Hard Hat Hogs started as pictures from the free generator at https://vheer.com and were cut out, repainted and rigged for this casino.
 - The faces at the poker table show nobody. They are from the Synthetic Faces High Quality (SFHQ) dataset by David Beniaguev (https://github.com/SelfishGene/SFHQ-dataset), under this license:
 
 > MIT License

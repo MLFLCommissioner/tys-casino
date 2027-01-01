@@ -292,17 +292,17 @@ function playFootball(o, rnd) {
 }
 
 /* ---- rugby: one visit to the other end after another ---- */
-/* v: how many of those there are in a game, p: penalty goals a side kicks, c: how often the kick after a try goes over. Fitted to 620 real games of the last season and a half: how far
-   margins and totals stray, halves, tries, kicks and first scores. o: { mh, ma: points still to come, left, h0, a0: score by half so far, lg } */
-const RUGBY = { prem: [26, .5, .72], urc: [21, .48, .70], top14: [24, 1.5, .77], rcup: [24, .6, .73], super: [25, .45, .73], sixn: [23, 1, .78] };
+/* how many of those there are in a game, penalty goals a side kicks, how often the kick after a try goes over, and how much the whole game can be a high scoring one. Fitted to 1,371 real games
+   of the last two seasons and a half: how far margins and totals stray, halves, tries, kicks and first scores. o: { mh, ma: points still to come, left, h0, a0: score by half so far, lg } */
+const RUGBY = { prem: [21, .5, .72, .14], urc: [16, .48, .70, .13], top14: [18, 1.5, .77, .16], rcup: [21, .6, .73, .12], super: [21, .45, .73, .07], sixn: [18, 1, .78, .09] };
 function playRugby(o, rnd) {
   const n = NS, h = [], a = [], tdh = new Uint8Array(n), tda = new Uint8Array(n), fgh = new Uint8Array(n), fga = new Uint8Array(n), first = new Int8Array(n), firstTd = new Int8Array(n), last = new Int8Array(n), lead = new Uint8Array(n), RN = RACES.rg, race = RN.map(() => new Int8Array(n)); for (let q = 0; q < 3; q++) { h.push(new Int16Array(n)); a.push(new Int16Array(n)); }
-  const [V, pens, con] = RUGBY[o.lg] || RUGBY.rcup, L = o.left, sh0 = o.h0.reduce((s, v) => s + v, 0), sa0 = o.a0.reduce((s, v) => s + v, 0), side = Math.max(.5, V * L / 2), worth3 = m => Math.min(pens * L, m * .11), kh = worth3(o.mh) / side, ka = worth3(o.ma) / side, tv = 5 + 2 * con, rate = (m, k) => Math.min(.86, Math.max(.008, (m / side - 3 * k) / tv)), th = rate(o.mh, kh), ta = rate(o.ma, ka), day = .085, lift = Math.exp(-day * day);
+  const [V, pens, con, wild] = RUGBY[o.lg] || RUGBY.rcup, L = o.left, sh0 = o.h0.reduce((s, v) => s + v, 0), sa0 = o.a0.reduce((s, v) => s + v, 0), side = Math.max(.5, V * L / 2), worth3 = m => Math.min(pens * L, m * .11), kh = worth3(o.mh) / side, ka = worth3(o.ma) / side, tv = 5 + 2 * con, rate = (m, k) => Math.min(.93, Math.max(.008, (m / side - 3 * k) / tv)), th = rate(o.mh, kh), ta = rate(o.ma, ka), day = .07, lift = Math.exp(-(day * day + wild * wild) / 2);
   for (let i = 0; i < n; i++) {
-    let H = sh0, A = sa0, big = Math.abs(H - A), f = 0, ft = 0, l = 0, turn = rnd() < .5; const K = Math.max(1, Math.round(V * L + NQ[rnd() * 8192 | 0] * 1.5 * Math.sqrt(L))), both = NQ[rnd() * 8192 | 0] * day, xh = th * Math.exp(both + NQ[rnd() * 8192 | 0] * day) * lift, xa = ta * Math.exp(both + NQ[rnd() * 8192 | 0] * day) * lift;
+    let H = sh0, A = sa0, big = Math.abs(H - A), f = 0, ft = 0, l = 0, turn = rnd() < .5; const K = Math.max(1, Math.round(V * L + NQ[rnd() * 8192 | 0] * 1.5 * Math.sqrt(L))), both = NQ[rnd() * 8192 | 0] * wild, xh = th * Math.exp(both + NQ[rnd() * 8192 | 0] * day) * lift, xa = ta * Math.exp(both + NQ[rnd() * 8192 | 0] * day) * lift;
     for (let r = 0; r < RN.length; r++) if (H >= RN[r] || A >= RN[r]) race[r][i] = o.race?.[RN[r]] || 9;
     for (let k = 0; k < K; k++) {
-      turn = rnd() < .8 ? !turn : turn; const t = 1 - L * (1 - (k + .12 + .76 * rnd()) / K), q = t < .497 ? 0 : 1, d = turn ? H - A : A - H; let td = turn ? xh : xa, fg = turn ? kh : ka;
+      turn = rnd() < .93 ? !turn : turn; const t = 1 - L * (1 - (k + .12 + .76 * rnd()) / K), q = t < .497 ? 0 : 1, d = turn ? H - A : A - H; let td = turn ? xh : xa, fg = turn ? kh : ka;
       /* near the end the score says whether the posts are any use */ if (k >= K - 3 && L > .03) { if (d < -7) fg = 0; else if (d < -3) { fg *= .2; td *= 1.06; } else if (d <= 0) { fg += .17; td *= .88; } else if (d <= 7) { fg += .07; td *= .92; } }
       const u = rnd(); let p = 0, kind = 0; if (u < td) { kind = 2; p = rnd() < con ? 7 : 5; } else if (u < td + fg) { kind = 1; p = 3; } if (!p) continue;
       if (turn) { h[q][i] += p; H += p; if (kind === 2) tdh[i]++; else fgh[i]++; } else { a[q][i] += p; A += p; if (kind === 2) tda[i]++; else fga[i]++; } l = turn ? kind : -kind; if (!f) f = l; if (kind === 2 && !ft) ft = l; const m = Math.abs(H - A); if (m > big) big = m; for (let r = 0; r < RN.length; r++) if (!race[r][i] && (turn ? H : A) >= RN[r]) race[r][i] = turn ? 1 : -1;
@@ -738,7 +738,7 @@ function boil(d, lg) {
    until a side's numbers count for half
    ------------------------------------------------------------------ */
 const HOUSE = { gl: { mu: 114, hca: 2.4, sm: 14.4, st: 20, k: 8 }, nbl: { mu: 94, hca: 3, sm: 12.4, st: 16.5, k: 7 }, nll: { mu: 11, hca: .8, k: 5 }, chk: { mu: 2.9, hca: .28, k: 6 },
-  /* rugby, from 620 games */ prem: { mu: 29.1, hca: 6.4, sm: 16.2, st: 16, k: 5 }, urc: { mu: 24.2, hca: 6.9, sm: 14.8, st: 14.4, k: 5 }, top14: { mu: 28.5, hca: 10, sm: 15.8, st: 15.8, k: 5 }, rcup: { mu: 28, hca: 8, sm: 15.8, st: 15.6, k: 5 }, super: { mu: 29, hca: 5.5, sm: 15.8, st: 15.6, k: 5 }, sixn: { mu: 27.4, hca: 6, sm: 15.2, st: 15, k: 3 } };
+  /* rugby, from 1,371 games */ prem: { mu: 28.6, hca: 6.5, sm: 15.3, st: 16.6, k: 5 }, urc: { mu: 24.2, hca: 6.9, sm: 13.5, st: 14.5, k: 5 }, top14: { mu: 27.4, hca: 10, sm: 14.4, st: 15.5, k: 5 }, rcup: { mu: 28.8, hca: 9, sm: 15.3, st: 16, k: 5 }, super: { mu: 28.9, hca: 6.3, sm: 15.3, st: 15.5, k: 5 }, sixn: { mu: 27.4, hca: 6, sm: 14.4, st: 14.6, k: 5 } };
 function houseLine(g, H, mu) {
   const K = LEAGUE[g.lg].kind, live = g.st === 'in', [left] = clockLeft(g), dev = t => { const v = t.avg; if (!v) return null; const w = v[2] / (v[2] + H.k); return [(v[0] - mu) * w, (v[1] - mu) * w]; }, h = dev(g.h), a = dev(g.a); if (!h || !a || live && left < .035) return null;
   const eh = Math.max(mu * .5, mu + h[0] + a[1] + H.hca / 2), ea = Math.max(mu * .5, mu + a[0] + h[1] - H.hca / 2), hs = live ? g.h.sc || 0 : 0, as = live ? g.a.sc || 0 : 0, by = (p, cut) => quote(Math.min(.975, Math.max(.025, p)), cut), pair = (p, q, cut) => { const s = p + q; return [by(p / s, cut), by(q / s, cut)]; };

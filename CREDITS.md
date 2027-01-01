@@ -8,7 +8,7 @@ By Kevin MacLeod (https://incompetech.com), licensed under Creative Commons Attr
 
 - Silverback Safari: Zanzibar, Digya, Whimsy Groove, Bumba Crossing, Kumasi Groove, Chee Zee Jungle, Tafi Maradi
 - Maskbreakers: El Magicia, Big Rock, Zap Beat, Bet You Can, Summon the Rawk, Exhilarate
-- Panda Bay: Dragon and Toast, Tea Roots, Eastern Thought, Ishikari Lore, Cherry Blossom
+- Panda Bay: Ishikari Lore, Cherry Blossom, Dragon and Toast, Eastern Thought
 - Hard Hat Hogs: River Valley Breakdown, Wagon Wheel, Fiddles McGinty, The Builder, Scheming Weasel, Winner Winner!
 - Velvet Flush: Lobby Time, Bossa Antigua, Backbay Lounge, George Street Shuffle, Vegas Glitz
 

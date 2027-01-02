@@ -1210,7 +1210,7 @@ dialog.shed{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100dvh
 </style>
 </head>
 <body>
-<div class="place nine twelve" id="place-floor" data-for="floor">
+<div class="place nine twelve more" id="place-floor" data-for="floor">
   <div class="vista" aria-hidden="true"><div class="shot"><picture><source media="(min-width:600px)" srcset="floor/resort.webp 2720w, floor/resort_l.webp 4480w" sizes="max(100vw, min(289vh, 2982px))"><img src="floor/resort-tall.webp" alt=""></picture></div></div>
   <div class="brow"><header class="marquee"><h1 class="sign"><img src="brand/sign.webp" width="1200" height="960" alt="Ty’s Resort and Casino"><i aria-hidden="true"></i></h1><button id="floorBank"><span>Your cash</span><b id="floorCash">$1,000</b></button></header></div>
   <div class="walk">
@@ -1219,8 +1219,9 @@ dialog.shed{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100dvh
   <main class="games">
     <button class="game wide" data-go="sports"><img src="floor/sports.jpg" alt="" style="object-position:50% 12%"><span class="plate"><h3>Ty’s Sportsbook</h3><small>Real games and real lines</small></span><em class="wait" hidden></em></button>
     <button class="game wide" data-go="anime"><img src="floor/anime.jpg" alt="" style="object-position:50% 58%"><span class="plate"><h3>Maskbreakers</h3><small>Anime slot with boss fights</small></span></button>
-    <button class="game twin" data-go="panda"><picture><source media="(min-width:1000px) and (min-aspect-ratio:6/5)" srcset="floor/panda-tall.jpg"><img class="at-panda" src="floor/panda.jpg" alt=""></picture><span class="plate"><h3>Panda Bay</h3><small>New: lucky panda slot</small></span></button>
-    <button class="game twin" data-go="hogs"><picture><source media="(min-width:1000px) and (min-aspect-ratio:6/5)" srcset="floor/hogs-tall.jpg"><img class="at-hogs" src="floor/hogs.jpg" alt=""></picture><span class="plate"><h3>Hard Hat Hogs</h3><small>New: pigs vs. wolf</small></span></button>
+    <button class="game broad" data-go="cribbage"><img class="at-crib" src="floor/cribbage.jpg" alt=""><span class="plate"><h3>Cribbage</h3><small>New: play the house or a friend</small></span><em class="wait" hidden></em></button>
+    <button class="game twin" data-go="panda"><picture><source media="(min-width:1000px) and (min-aspect-ratio:6/5) and (max-aspect-ratio:29/20),(min-width:2000px) and (min-aspect-ratio:29/20)" srcset="floor/panda-tall.jpg"><img class="at-panda" src="floor/panda.jpg" alt=""></picture><span class="plate"><h3>Panda Bay</h3><small>New: lucky panda slot</small></span></button>
+    <button class="game twin" data-go="hogs"><picture><source media="(min-width:1000px) and (min-aspect-ratio:6/5) and (max-aspect-ratio:29/20),(min-width:2000px) and (min-aspect-ratio:29/20)" srcset="floor/hogs-tall.jpg"><img class="at-hogs" src="floor/hogs.jpg" alt=""></picture><span class="plate"><h3>Hard Hat Hogs</h3><small>New: pigs vs. wolf</small></span></button>
     <button class="game" data-go="holdem"><img src="floor/holdem.jpg" alt="" style="object-position:50% 50%"><span class="plate"><h3>Texas Hold’em</h3><small>Cash and tournaments</small></span><em class="wait" hidden></em></button>
     <button class="game" data-go="roulette"><img src="floor/roulette.jpg" alt="" style="object-position:38% 40%"><span class="plate"><h3>Roulette</h3><small>Single-zero wheel</small></span></button>
     <button class="game" data-go="blackjack"><img src="floor/blackjack.jpg" alt="" style="object-position:46% 50%"><span class="plate"><h3>Blackjack</h3><small>Pays 3 to 2</small></span><em class="wait" hidden></em></button>
@@ -1228,7 +1229,7 @@ dialog.shed{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100dvh
     <button class="game" data-go="velvet"><img src="floor/velvet.jpg" alt="" style="object-position:50% 38%"><span class="plate"><h3>Velvet Flush</h3><small>VIP poker slot</small></span></button>
     <button class="game" data-go="safari"><picture><source media="(min-width:700px) and (min-aspect-ratio:6/5)" srcset="floor/safari.jpg"><img src="floor/safari-tall.jpg" alt="" style="object-position:50% 47%"></picture><span class="plate"><h3>Silverback Safari</h3><small>Hungry gorilla slot</small></span></button>
     <button class="game" data-go="otis"><picture><source media="(min-width:700px) and (min-aspect-ratio:6/5)" srcset="floor/otis.jpg"><img src="floor/otis-tall.jpg" alt="" style="object-position:50% 22%"></picture><span class="plate"><h3>Otis the Sock Collector</h3><small>Two bonus rounds</small></span></button>
-    <button class="game" data-go="keno"><picture><source media="(min-width:1360px) and (min-aspect-ratio:6/5)" srcset="floor/keno.jpg"><img src="floor/keno-wide.jpg" alt="" style="object-position:38% 34%"></picture><span class="plate"><h3>Keno</h3><small>Three games in one</small></span></button>
+    <button class="game" data-go="keno"><picture><source media="(min-width:1000px) and (min-aspect-ratio:6/5) and (max-aspect-ratio:29/20),(min-width:2000px) and (min-aspect-ratio:29/20)" srcset="floor/keno.jpg"><img src="floor/keno-wide.jpg" alt="" style="object-position:38% 34%"></picture><span class="plate"><h3>Keno</h3><small>Three games in one</small></span></button>
   </main>
   </div>
 </div>
@@ -1577,7 +1578,7 @@ dialog.shed{width:min(560px,calc(100vw - 24px));max-height:min(840px,calc(100dvh
 <dialog id="palBox" class="house" aria-labelledby="palT"><form method="dialog"><header><h2 id="palT">Play with friends</h2><button class="shut" aria-label="Close">Close</button></header></form>
   <form id="palIn"><section><p id="palWords"></p><label class="palf">Your name<input id="palName" maxlength="14" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="go"></label><div class="acts"><button class="go" id="palGo">Start a group</button></div></section>
     <section id="palHave"><label class="palf">Got a code from a friend?<input id="palCode" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234"></label><div class="acts"><button id="palJoin">Join</button></div></section><p id="palErr" role="alert"></p></form>
-  <div id="palGroup"><section><p>Send this link to your friends. Whoever opens it can sit down with you at Hold’em, roulette, blackjack and baccarat.</p><input id="palLink" readonly aria-label="Link to your group"><div class="acts"><button class="go" id="palShare">Share link</button><button id="palCopy">Copy link</button></div><p class="palcode">Or tell them the code: <b id="palCodeIs"></b></p></section>
+  <div id="palGroup"><section><p>Send this link to your friends. Whoever opens it can sit down with you at Hold’em, roulette, blackjack, baccarat and cribbage.</p><input id="palLink" readonly aria-label="Link to your group"><div class="acts"><button class="go" id="palShare">Share link</button><button id="palCopy">Copy link</button></div><p class="palcode">Or tell them the code: <b id="palCodeIs"></b></p></section>
     <section><ul id="palList"></ul></section>
     <section><label class="palf">Your name<input id="palNew" maxlength="14" autocomplete="off" spellcheck="false"></label><div class="acts"><button id="palQuit">Leave the group</button></div></section></div>
 </dialog>
@@ -1949,7 +1950,7 @@ Object.assign(pals, {
   say0(t) { if (this.ws?.readyState === 1) this.ws.send(t); }, sing() { house.sound.play('reup', { gain: .5 }); },
   invited(code) { this.asked = code; this.show(); },
   async share(b) { const d = { title: 'Ty’s Resort and Casino', text: `Come play with me at Ty’s casino`, url: this.link }; if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share(d); return; } catch (e) { if (e.name === 'AbortError') return; } } const was = b.textContent; try { await navigator.clipboard.writeText(this.link); b.textContent = 'Link copied'; } catch { this.show(); return; } setTimeout(() => { b.textContent = was; }, 2000); },
-  show() { const box = el('palBox'), inn = this.on || (!!this.code && !this.asked); el('palT').textContent = this.asked ? 'You are invited' : inn ? 'Your group' : 'Play with friends'; el('palWords').textContent = this.asked ? 'Type your name and you are in. You can sit together at Hold’em, roulette, blackjack and baccarat, and you have your own cash.' : 'Start a group and send your friends the link. Then you can sit together at Hold’em, roulette, blackjack and baccarat, and everybody has their own cash.'; el('palIn').hidden = inn; el('palHave').hidden = inn || !!this.asked; el('palGroup').hidden = !inn; el('palGo').textContent = this.asked ? 'Join' : 'Start a group'; el('palName').value ||= this.name; el('palErr').textContent = ''; if (!box.open) box.showModal(); this.draw(); box.scrollTop = 0; if (!inn && !el('palName').value && matchMedia('(pointer:fine)').matches) el('palName').focus(); },
+  show() { const box = el('palBox'), inn = this.on || (!!this.code && !this.asked); el('palT').textContent = this.asked ? 'You are invited' : inn ? 'Your group' : 'Play with friends'; el('palWords').textContent = this.asked ? 'Type your name and you are in. You can sit together at Hold’em, roulette, blackjack, baccarat and cribbage, and you have your own cash.' : 'Start a group and send your friends the link. Then you can sit together at Hold’em, roulette, blackjack, baccarat and cribbage, and everybody has their own cash.'; el('palIn').hidden = inn; el('palHave').hidden = inn || !!this.asked; el('palGroup').hidden = !inn; el('palGo').textContent = this.asked ? 'Join' : 'Start a group'; el('palName').value ||= this.name; el('palErr').textContent = ''; if (!box.open) box.showModal(); this.draw(); box.scrollTop = 0; if (!inn && !el('palName').value && matchMedia('(pointer:fine)').matches) el('palName').focus(); },
   /* everything that shows who is here */
   draw() {
     const inn = !!this.code && !this.asked, L = this.people, here = L.filter(p => p.on), others = here.filter(p => p.id !== this.id), bar = el('palBar'); if (!bar) return; bar.classList.toggle('in', inn); const names = others.map(p => p.name), said = names.length < 2 ? names[0] || '' : names.length < 4 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : `${names.slice(0, 2).join(', ')} and ${names.length - 2} more`, sat = others.find(p => this.together[p.at]);
@@ -2034,7 +2035,7 @@ const qrSVG = text => {
    open while an update comes in offers to reload, never in the middle
    of a game.
    ------------------------------------------------------------------ */
-const RELEASE = '09384b65b4fa', RKEY = 'the-otis-files';
+const RELEASE = 'ee61aa3d47d5', RKEY = 'the-otis-files';
 const release = async () => { const r = await fetch('release.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
 /* before the doors open. It never keeps anybody waiting for long */
 house.fresh = (async () => {

@@ -33,8 +33,8 @@ In the public domain (CC0), with thanks: J0ck0, AntumDeluge, felix.blume, vataaa
 ## Pictures
 
 - Keno: photographs by Doug Smith and Jim Peaco (National Park Service), Yellowstone National Park, NASA/GSFC/Arizona State University and The Metropolitan Museum of Art, and a painting by Lawrence Alma-Tadema (1885), all in the public domain or CC0.
-- The characters and animals of Maskbreakers, Silverback Safari, Panda Bay and Hard Hat Hogs started as pictures from the free generator at https://vheer.com and were cut out, repainted and rigged for this casino.
-- The faces at the poker table show nobody. They are from the Synthetic Faces High Quality (SFHQ) dataset by David Beniaguev (https://github.com/SelfishGene/SFHQ-dataset), under this license:
+- The characters and animals of Maskbreakers, Silverback Safari, Panda Bay and Hard Hat Hogs started as pictures from the free generator at https://vheer.com and were cut out, repainted and rigged for this casino. So did the maple of the cribbage board.
+- The faces at the poker and cribbage tables show nobody. They are from the Synthetic Faces High Quality (SFHQ) dataset by David Beniaguev (https://github.com/SelfishGene/SFHQ-dataset), under this license:
 
 > MIT License
 >

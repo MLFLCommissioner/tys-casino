@@ -1,5 +1,0 @@
-<!doctype html><meta charset=utf-8><title>Going</title>going<script>
-/* for the check browser only: choose the sportsbook's tab, then go there after a moment. go.html#more or go.html#soccer */
-const [tab,at]=location.hash.slice(1).split(',');for(const k of Object.keys(localStorage)){try{const v=JSON.parse(localStorage[k]);const S=v&&v.lg!==undefined?v:v&&v.v&&v.v.lg!==undefined?v.v:null;if(S){S.lg=tab;localStorage[k]=JSON.stringify(v)}}catch{}}
-setTimeout(()=>location.replace('./?go='+Math.random()+(at||'#sports')),2600);
-</script>

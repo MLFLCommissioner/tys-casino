@@ -1,6 +1,6 @@
 # Ty’s Resort and Casino
 
-A play-money casino in the browser: Texas Hold’em, roulette, blackjack, baccarat, keno and six slot machines, with one cash balance between them. No real money goes in or comes out.
+A play-money casino in the browser: Texas Hold’em, roulette, blackjack, baccarat, cribbage, keno, a sportsbook and six slot machines, with one cash balance between them. No real money goes in or comes out.
 
 **Play it: https://mlflcommissioner.github.io/tys-casino/**
 
